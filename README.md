@@ -2,7 +2,7 @@
 
 # 🛡️ Hybrid Stacking Ensemble Learning
 
-### Klasifikasi Akun Buzzer di Media Sosial Berbasis Fitur Teks & Aktivitas Akun
+### Social Media Buzzer Account Classification Using Textual & Account Activity Features
 
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.3%2B-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
@@ -10,161 +10,162 @@
 [![Dataset](https://img.shields.io/badge/Dataset-Cresci--2017-1DA1F2?style=for-the-badge&logo=x&logoColor=white)](#)
 [![Leakage](https://img.shields.io/badge/Account%20Overlap-0%25%20Verified-2EA44F?style=for-the-badge)](#)
 
-_Repositori resmi kode sumber eksperimen dan artefak model terlatih untuk Skripsi Program Studi Informatika, Fakultas Ilmu Komputer, Universitas AMIKOM Yogyakarta._
+_Official experimental source code and pre-trained model artifacts for the Undergraduate Thesis in Informatics, Faculty of Computer Science, Universitas AMIKOM Yogyakarta._
 
 </div>
 
 ---
 
-## 📋 Informasi Penelitian
+## 📋 Thesis Information
 
-| Atribut              | Keterangan                                                                                                                             |
+| Attribute            | Details                                                                                                                                |
 | :------------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
-| **Judul Skripsi**    | Implementasi Hybrid Stacking Ensemble Learning Menggunakan Fitur Teks dan Aktivitas Akun untuk Klasifikasi Akun Buzzer di Media Sosial |
-| **Penulis**          | **Muhammad Miftah Faturohman Adi** (`22.11.5027`)                                                                                      |
-| **Program Studi**    | Informatika — Fakultas Ilmu Komputer, Universitas AMIKOM Yogyakarta                                                                    |
-| **Dosen Pembimbing** | **Ir. Ferian Fauzi Abdulloh, S.Kom., M.Kom.**                                                                                          |
-| **Tahun**            | 2026                                                                                                                                   |
+| **Indonesian Title** | Implementasi Hybrid Stacking Ensemble Learning Menggunakan Fitur Teks dan Aktivitas Akun untuk Klasifikasi Akun Buzzer di Media Sosial |
+| **English Title**    | Implementation of Hybrid Stacking Ensemble Learning Using Text and Account Activity Features for Social Media Buzzer Classification    |
+| **Author**           | **Muhammad Miftah Faturohman Adi** (`22.11.5027`)                                                                                      |
+| **Department**       | Informatics — Faculty of Computer Science, Universitas AMIKOM Yogyakarta                                                               |
+| **Supervisor**       | **Ir. Ferian Fauzi Abdulloh, S.Kom., M.Kom.**                                                                                          |
+| **Year**             | 2026                                                                                                                                   |
 
 ---
 
-## 🎯 Sorotan Capaian Utama (_Key Highlights_)
+## 🎯 Key Performance Highlights
 
 <table>
   <tr>
     <td align="center" width="25%">
-      <h3>97,22%</h3>
+      <h3>97.22%</h3>
       <b>Accuracy</b><br/>
-      <sub>Pada 212.769 data uji murni</sub>
+      <sub>On 212,769 unseen test records</sub>
     </td>
     <td align="center" width="25%">
-      <h3>0,9282</h3>
+      <h3>0.9282</h3>
       <b>F1-Score (Buzzer)</b><br/>
-      <sub>Precision 0,8890 | Recall 0,9711</sub>
+      <sub>Precision 0.8890 | Recall 0.9711</sub>
     </td>
     <td align="center" width="25%">
-      <h3>0,9477</h3>
+      <h3>0.9477</h3>
       <b>PR-AUC Score</b><br/>
-      <sub>Evaluasi objektif kelas minoritas</sub>
+      <sub>Objective minority-class evaluation</sub>
     </td>
     <td align="center" width="25%">
-      <h3>0,9913</h3>
+      <h3>0.9913</h3>
       <b>ROC-AUC Score</b><br/>
-      <sub>Daya pisah probabilistik tinggi</sub>
+      <sub>Strong probabilistic separation</sub>
     </td>
   </tr>
 </table>
 
 ---
 
-## 🏗️ Arsitektur & Pipeline Metodologi
+## 🏗️ Architecture & Methodology Pipeline
 
-Untuk mengatasi masalah _human mimicry_ dan mencegah **kebocoran data tingkat akun (_account-level data leakage_)**, penelitian ini menerapkan alur eksperimen terisolasi pada **1.089.708 data bersih** dari **10.173 akun unik** (_dataset_ Cresci-2017):
+To address modern _human mimicry_ behaviors and eliminate **account-level data leakage**, this study enforces a strictly isolated experimental pipeline across **1,089,708 clean tweets** from **10,173 unique accounts** (_Cresci-2017_ benchmark dataset):
 
 ```mermaid
 flowchart TD
-    A[("Dataset Cresci-2017<br/>1.089.708 Baris | 10.173 Akun")] --> B["GroupShuffleSplit (80:20)<br/>Berbasis screen_name (0% Account Overlap)"]
+    A[("Cresci-2017 Dataset<br/>1,089,708 Records | 10,173 Accounts")] --> B["GroupShuffleSplit (80:20)<br/>Grouped by screen_name (0% Account Overlap)"]
 
-    B --> C["Data Latih Awal<br/>876.939 Baris (8.138 Akun)"]
-    B --> D["Data Uji Murni (Imbalanced)<br/>212.769 Baris (2.035 Akun)"]
+    B --> C["Initial Training Set<br/>876,939 Records (8,138 Accounts)"]
+    B --> D["Pure Imbalanced Test Set<br/>212,769 Records (2,035 Accounts)"]
 
-    C --> E["Isolasi Fit Transformasi<br/>TF-IDF (5.000) + StandardScaler (5)"]
-    E --> F["Random Undersampling Data Latih<br/>50.000 Sampel Seimbang (50:50)"]
+    C --> E["Isolated Fit Transformation<br/>TF-IDF (5,000) + StandardScaler (5)"]
+    E --> F["Training Random Undersampling<br/>50,000 Balanced Samples (50:50)"]
 
-    F --> G["Matriks Hybrid Sparse (5.005 Dimensi)"]
-    D -.->|".transform() Saja"| G2["Matriks Uji Hybrid (5.005 Dimensi)"]
+    F --> G["Hybrid Sparse Matrix (5,005 Dimensions)"]
+    D -.->|".transform() Only"| G2["Hybrid Test Matrix (5,005 Dimensions)"]
 
-    subgraph Stacking ["Arsitektur Hybrid Stacking Ensemble 2-Level"]
+    subgraph Stacking ["Two-Level Hybrid Stacking Ensemble Architecture"]
         direction TB
         G --> L0_1["Level 0: Logistic Regression (C=0.5)"]
         G --> L0_2["Level 0: Random Forest (n=150, depth=12)"]
         G --> L0_3["Level 0: XGBoost (n=150, depth=4, lr=0.05)"]
 
-        L0_1 & L0_2 & L0_3 -->|"Probabilitas (5-Fold CV)"| L1["Level 1 Meta-Learner:<br/>Logistic Regression (C=1.0)"]
+        L0_1 & L0_2 & L0_3 -->|"Predicted Probabilities (5-Fold CV)"| L1["Level 1 Meta-Learner:<br/>Logistic Regression (C=1.0)"]
     end
 
-    L1 --> H["Evaluasi Akhir & Studi Ablasi<br/>Precision, Recall, F1, ROC-AUC, PR-AUC"]
+    L1 --> H["Final Evaluation & Ablation Study<br/>Precision, Recall, F1, ROC-AUC, PR-AUC"]
     G2 --> H
 ```
 
-### Pilar Utama Rekayasa Fitur & Validasi:
+### Core Feature Engineering & Validation Pillars:
 
-1. **5 Fitur Rasio Perilaku Akun:** `followers_ratio`, `tweet_freq`, `fav_per_tweet`, `listed_ratio`, dan `verified_flag` yang dinormalisasi menggunakan `StandardScaler`.
-2. **5.000 Fitur Teks N-Gram:** Ekstraksi `TfidfVectorizer` dengan rentang Unigram-Bigram (`ngram_range=(1, 2)`, `stop_words='english'`).
-3. **Protokol Anti-Data Leakage:** Pemisahan berbasis `screen_name` menjamin **0% tumpang tindih akun** antara data latih dan data uji, serta isolasi `.fit()` eksklusif pada data latih.
-
----
-
-## 📊 Hasil Eksperimen & Studi Ablasi (_Ablation Study_)
-
-Pengujian komparatif dilakukan pada himpunan **212.769 data uji murni tidak seimbang** (2.035 akun baru) untuk mengukur kontribusi penggabungan fitur dan arsitektur _stacking_:
-
-| No  | Skenario / Arsitektur Model                | Dimensi Fitur | Precision  |   Recall   |  F1-Score  |  ROC-AUC   |   PR-AUC   |
-| :-: | :----------------------------------------- | :-----------: | :--------: | :--------: | :--------: | :--------: | :--------: |
-|  1  | Perilaku Saja (_Single XGBoost_)           |       5       |   0,8592   |   0,9634   |   0,9083   |   0,9831   |   0,8868   |
-|  2  | Teks Saja (_Single XGBoost_)               |     5.000     |   0,3250   |   0,9216   |   0,4806   |   0,8242   |   0,5256   |
-|  3  | Hybrid (_Single XGBoost_)                  |     5.005     |   0,8748   |   0,9533   |   0,9124   |   0,9887   |   0,9344   |
-|  4  | **🏆 Hybrid (_Usulan Stacking Ensemble_)** |   **5.005**   | **0,8890** | **0,9711** | **0,9282** | **0,9913** | **0,9477** |
-
-> **Analisis Matriks Konfusi:** Model usulan menjaga tingkat kesalahan klasifikasi tetap sangat rendah di bawah **3%**, dengan _False Positive Rate_ sebesar **2,76%** (4.783 data) dan _False Negative Rate_ sebesar **2,89%** (1.140 data).
+1. **5 Account Behavioral Ratio Features:** `followers_ratio`, `tweet_freq`, `fav_per_tweet`, `listed_ratio`, and `verified_flag`, standardized via `StandardScaler`.
+2. **5,000 N-Gram Text Features:** Extracted via `TfidfVectorizer` using Unigram-Bigram ranges (`ngram_range=(1, 2)`, `stop_words='english'`).
+3. **Anti-Data Leakage Protocol:** Account-grouped splitting (`screen_name`) guarantees **0% account overlap** between training and testing sets, paired with strictly isolated `.fit()` transformations on the training set only.
 
 ---
 
-## 📁 Struktur Repositori
+## 📊 Experimental Results & Ablation Study
+
+Comparative experiments were conducted on the same **212,769 purely imbalanced test records** (2,035 completely unseen accounts) to evaluate feature contributions and ensemble architecture gains:
+
+| No  | Scenario / Model Architecture                | Feature Dim | Precision  |   Recall   |  F1-Score  |  ROC-AUC   |   PR-AUC   |
+| :-: | :------------------------------------------- | :---------: | :--------: | :--------: | :--------: | :--------: | :--------: |
+|  1  | Behavior-Only (_Single XGBoost_)             |      5      |   0.8592   |   0.9634   |   0.9083   |   0.9831   |   0.8868   |
+|  2  | Text-Only (_Single XGBoost_)                 |    5,000    |   0.3250   |   0.9216   |   0.4806   |   0.8242   |   0.5256   |
+|  3  | Hybrid (_Single XGBoost_)                    |    5,005    |   0.8748   |   0.9533   |   0.9124   |   0.9887   |   0.9344   |
+|  4  | **🏆 Hybrid (_Proposed Stacking Ensemble_)** |  **5,005**  | **0.8890** | **0.9711** | **0.9282** | **0.9913** | **0.9477** |
+
+> **Confusion Matrix Summary:** The proposed model maintains cross-class error rates strictly below **3%**, achieving a **False Positive Rate of 2.76%** (4,783 records) and a **False Negative Rate of 2.89%** (1,140 records).
+
+---
+
+## 📁 Repository Structure
 
 ```text
 hybrid-stacking-buzzer-detection/
-├── 📓 Eksperimen_Hybrid_Stacking_Buzzer.ipynb   # Notebook utama eksperimen (Google Colab)
-├── 📦 models/                                   # Direktori artefak model & preprocessing terlatih
-│   ├── tfidf_vectorizer_clean.pkl               # Objek TfidfVectorizer terlatih
-│   ├── behavior_scaler_clean.pkl                # Objek StandardScaler terlatih
-│   └── hybrid_stacking_model_clean.pkl          # Model Hybrid Stacking Ensemble 2-Level terlatih
-├── 📄 requirements.txt                          # Daftar dependensi pustaka Python
-└── 📖 README.md                                 # Dokumentasi proyek
+├── 📓 Eksperimen_Hybrid_Stacking_Buzzer.ipynb   # Main Google Colab experiment notebook
+├── 📦 models/                                   # Pre-trained model & preprocessing artifacts
+│   ├── tfidf_vectorizer_clean.pkl               # Fitted TfidfVectorizer object
+│   ├── behavior_scaler_clean.pkl                # Fitted StandardScaler object
+│   └── hybrid_stacking_model_clean.pkl          # Trained 2-Level Hybrid Stacking Ensemble model
+├── 📄 requirements.txt                          # Python library dependencies
+└── 📖 README.md                                 # Project documentation
 ```
 
 ---
 
-## 🚀 Cara Menggunakan Model Terlatih
+## 🚀 Quickstart: Using Pre-Trained Models
 
 <details>
-<summary><b>Klik untuk melihat contoh kode inferensi Python (Load Model & Prediksi)</b></summary>
+<summary><b>Click to expand Python inference example (Load Model & Predict)</b></summary>
 
-1. **Instalasi Dependensi:**
+1. **Install Dependencies:**
 
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Memuat Model dan Melakukan Prediksi Sampel Baru:**
+2. **Load Artifacts and Run Inference on New Samples:**
 
    ```python
    import joblib
    import numpy as np
    from scipy.sparse import hstack, csr_matrix
 
-   # 1. Muat artefak preprocessing dan model terlatih
+   # 1. Load pre-trained preprocessing objects and stacking model
    vectorizer = joblib.load('models/tfidf_vectorizer_clean.pkl')
    scaler     = joblib.load('models/behavior_scaler_clean.pkl')
    model      = joblib.load('models/hybrid_stacking_model_clean.pkl')
 
-   # 2. Siapkan sampel input baru
+   # 2. Prepare a new sample input
    sample_text = ["breaking news special promo click link now"]
-   # Urutan fitur perilaku: [followers_ratio, tweet_freq, fav_per_tweet, listed_ratio, verified_flag]
+   # Behavioral feature order: [followers_ratio, tweet_freq, fav_per_tweet, listed_ratio, verified_flag]
    sample_behavior = np.array([[0.15, 45.2, 0.0, 0.0005, 0]])
 
-   # 3. Transformasi dan penggabungan matriks hybrid (5.005 dimensi)
+   # 3. Transform and construct the 5,005-dimensional hybrid sparse matrix
    X_text_vec = vectorizer.transform(sample_text)
    X_beh_std  = scaler.transform(sample_behavior)
    X_hybrid   = hstack([csr_matrix(X_beh_std), X_text_vec]).tocsr()
 
-   # 4. Prediksi kelas dan probabilitas
+   # 4. Predict class label and buzzer probability
    pred_class = model.predict(X_hybrid)[0]
    pred_prob  = model.predict_proba(X_hybrid)[0, 1]
 
    label_str = "Buzzer" if pred_class == 1 else "Non-Buzzer"
-   print(f"Hasil Prediksi : {label_str}")
-   print(f"Probabilitas   : {pred_prob:.4f}")
+   print(f"Predicted Class    : {label_str}")
+   print(f"Buzzer Probability : {pred_prob:.4f}")
    ```
 
 </details>
@@ -172,5 +173,5 @@ hybrid-stacking-buzzer-detection/
 ---
 
 <div align="center">
-  <sub>Dikembangkan oleh <b>Muhammad Miftah Faturohman Adi</b> • Program Studi Informatika, Universitas AMIKOM Yogyakarta (2026)</sub>
+  <sub>Developed by <b>Muhammad Miftah Faturohman Adi</b> • Informatics Study Program, Universitas AMIKOM Yogyakarta (2026)</sub>
 </div>
