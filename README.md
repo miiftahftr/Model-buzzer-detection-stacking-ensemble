@@ -24,7 +24,7 @@ _Official experimental source code and pre-trained model artifacts for the Under
 | **English Title**    | Implementation of Hybrid Stacking Ensemble Learning Using Text and Account Activity Features for Social Media Buzzer Classification    |
 | **Author**           | **Muhammad Miftah Faturohman Adi** (`22.11.5027`)                                                                                      |
 | **Department**       | Informatics — Faculty of Computer Science, Universitas AMIKOM Yogyakarta                                                               |
-| **Supervisor**       | **Ir. Ferian Fauzi Abdulloh, S.Kom., M.Kom.**                                                                                          |
+| **Supervisor**       | **Ferian Fauzi Abdulloh, S.Kom., M.Kom.**                                                                                              |
 | **Year**             | 2026                                                                                                                                   |
 
 ---
