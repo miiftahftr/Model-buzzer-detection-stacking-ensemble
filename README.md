@@ -123,9 +123,6 @@ hybrid-stacking-buzzer-detection/
 └── 📖 README.md                                 # Dokumentasi proyek
 ```
 
-> [!NOTE]
-> **Unduhan Berkas Model Besar:** Apabila ukuran berkas `hybrid_stacking_model_clean.pkl` melebihi batas unggahan web standar GitHub (25 MB), berkas tersebut tersedia secara lengkap pada menu **[Releases](../../releases)** di sisi kanan halaman repositori ini.
-
 ---
 
 ## 🚀 Cara Menggunakan Model Terlatih
