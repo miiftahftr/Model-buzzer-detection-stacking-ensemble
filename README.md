@@ -4,15 +4,29 @@
 
 ### Social Media Buzzer Account Classification Using Textual & Account Activity Features
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Vercel-000000?style=for-the-badge&logo=vercel)](https://YOUR-VERCEL-DOMAIN.vercel.app)
+[![API Status](https://img.shields.io/badge/REST_API-Railway-0B0D0E?style=for-the-badge&logo=railway)](https://buzzer-detector-api-production.up.railway.app/health)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
 [![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.3%2B-F7931E?style=for-the-badge&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
 [![XGBoost](https://img.shields.io/badge/XGBoost-2.0%2B-189AB4?style=for-the-badge&logo=xgboost&logoColor=white)](https://xgboost.readthedocs.io/)
 [![Dataset](https://img.shields.io/badge/Dataset-Cresci--2017-1DA1F2?style=for-the-badge&logo=x&logoColor=white)](#)
 [![Leakage](https://img.shields.io/badge/Account%20Overlap-0%25%20Verified-2EA44F?style=for-the-badge)](#)
 
-_Official experimental source code and pre-trained model artifacts for the Undergraduate Thesis in Informatics, Faculty of Computer Science, Universitas AMIKOM Yogyakarta._
+_Official experimental source code, pre-trained model artifacts, and deployment links for the Undergraduate Thesis in Informatics, Faculty of Computer Science, Universitas AMIKOM Yogyakarta._
 
 </div>
+
+---
+
+## 🌐 Live Deployment & Repository Ecosystem
+
+This project is implemented using a **Decoupled Architecture** separating the offline machine learning training pipeline, the containerized inference REST API, and the interactive web prototype:
+
+| Component                                   | Role & Tech Stack                                                                                                                   | Repository & Live Links                                                                                                                                               |
+| :------------------------------------------ | :---------------------------------------------------------------------------------------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. ML Research & Training** _(This Repo)_ | Data preprocessing, feature engineering, 2-Level Stacking training, and ablation experiments (`Python`, `Scikit-Learn`, `XGBoost`). | [Model-buzzer-detection-stacking-ensemble](https://github.com/YOUR-GITHUB-USERNAME/Model-buzzer-detection-stacking-ensemble)                                          |
+| **2. Inference REST API (Backend)**         | Real-time prediction microservice (`FastAPI`, `Docker`, `Joblib`) hosted on Railway.                                                | [buzzer-detector-api](https://github.com/YOUR-GITHUB-USERNAME/buzzer-detector-api) • [API Health Check](https://buzzer-detector-api-production.up.railway.app/health) |
+| **3. Web Prototype UI (Frontend)**          | Interactive testing dashboard (`HTML5`, `CSS3`, `Vanilla JS`) with Dark/Light mode hosted on Vercel.                                | [buzzer-detector-ui](https://github.com/YOUR-GITHUB-USERNAME/buzzer-detector-ui) • **[Launch Live Demo](https://YOUR-VERCEL-DOMAIN.vercel.app)**                      |
 
 ---
 
@@ -114,7 +128,7 @@ Comparative experiments were conducted on the same **212,769 purely imbalanced t
 ## 📁 Repository Structure
 
 ```text
-hybrid-stacking-buzzer-detection/
+Model-buzzer-detection-stacking-ensemble/
 ├── 📓 Eksperimen_Hybrid_Stacking_Buzzer.ipynb   # Main Google Colab experiment notebook
 ├── 📦 models/                                   # Pre-trained model & preprocessing artifacts
 │   ├── tfidf_vectorizer_clean.pkl               # Fitted TfidfVectorizer object
@@ -159,11 +173,11 @@ hybrid-stacking-buzzer-detection/
    X_beh_std  = scaler.transform(sample_behavior)
    X_hybrid   = hstack([csr_matrix(X_beh_std), X_text_vec]).tocsr()
 
-   # 4. Predict class label and buzzer probability
+   # 4. Predict class label and buzzer probability (Encoded classes: 0 = Buzzer, 1 = Non-Buzzer)
    pred_class = model.predict(X_hybrid)[0]
-   pred_prob  = model.predict_proba(X_hybrid)[0, 1]
+   pred_prob  = model.predict_proba(X_hybrid)[0, 0]
 
-   label_str = "Buzzer" if pred_class == 1 else "Non-Buzzer"
+   label_str = "Buzzer" if pred_class == 0 else "Non-Buzzer"
    print(f"Predicted Class    : {label_str}")
    print(f"Buzzer Probability : {pred_prob:.4f}")
    ```
